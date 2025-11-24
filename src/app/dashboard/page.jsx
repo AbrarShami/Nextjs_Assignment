@@ -32,7 +32,7 @@ export default async function Dashboard() {
         <tbody>
           {userPosts.map((post) => (
             <tr key={post._id.toString()}>
-              <td className="w-3/6">{post.title}</td>
+              <td className="w-3/6">{post.name}</td>
               <td className="w-1/6 text-blue-500">
                 <Link href={`/posts/show/${post._id.toString()}`}>View</Link>
               </td>

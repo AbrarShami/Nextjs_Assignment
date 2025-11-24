@@ -30,11 +30,12 @@ export const RegisterFormSchema = z
     }
   });
 
-export const BlogPostSchema = z.object({
-  title: string()
+export const productSchema = z.object({
+  name: z.string()
     .min(1, { message: "Title field is required." })
     .max(100, { message: "Title can't be more than 100 characters" })
     .trim(),
 
-  content: string().min(1, { message: "Content field is required." }).trim(),
+  description: z.string().min(1, { message: "Content field is required." }).trim(),
+  price: z.coerce.number().min(1, { message: "Price field is required." }),
 });

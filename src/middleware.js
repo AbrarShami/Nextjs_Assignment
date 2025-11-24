@@ -13,9 +13,9 @@ export default async function middleware(req) {
   const user = await getAuthUser();
   const userId = user?.userId;
 
-  if (isProtected && !userId) {
-    return NextResponse.redirect(new URL("/login", req.nextUrl));
-  }
+  // if (isProtected && !userId) {
+  //   return NextResponse.redirect(new URL("/login", req.nextUrl));
+  // }
 
   if (isPublic && userId) {
     return NextResponse.redirect(new URL("/dashboard", req.nextUrl));

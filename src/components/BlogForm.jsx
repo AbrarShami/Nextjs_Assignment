@@ -9,24 +9,32 @@ export default function BlogForm({ handler, post }) {
     <form action={action} className="space-y-4">
       <input type="hidden" name="postId" defaultValue={post?._id} />
       <div>
-        <label htmlFor="title">Title</label>
+        <label htmlFor="name">Name</label>
         <input
           type="text"
-          name="title"
-          defaultValue={state?.title || post?.title}
+          name="name"
+          defaultValue={state?.name || post?.name}
         />
-        {state?.errors?.title && <p className="error">{state.errors.title}</p>}
+        {state?.errors?.name && <p className="error">{state.errors.name}</p>}
       </div>
-
       <div>
-        <label htmlFor="content">Content</label>
+        <label htmlFor="price">Price</label>
+        <input
+          type="number"
+          name="price"
+          defaultValue={state?.price || post?.price}
+        />
+        {state?.errors?.price && <p className="error">{state.errors.price}</p>}
+      </div>
+      <div>
+        <label htmlFor="description">Description</label>
         <textarea
-          name="content"
+          name="description"
           rows="6"
-          defaultValue={state?.content || post?.content}
+          defaultValue={state?.description || post?.description}
         ></textarea>
-        {state?.errors?.content && (
-          <p className="error">{state.errors.content}</p>
+        {state?.errors?.description && (
+          <p className="error">{state.errors.description}</p>
         )}
       </div>
 

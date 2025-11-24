@@ -66,6 +66,7 @@ export async function login(state, formData) {
 
   // If any form fields are invalid
   if (!validatedFields.success) {
+    console.log("Invalid form data");
     return {
       errors: validatedFields.error.flatten().fieldErrors,
       email: formData.get("email"),
